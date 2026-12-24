@@ -13,11 +13,13 @@ public class WebSecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-                .csrf(AbstractHttpConfigurer::disable) // Allows POST/PUT/DELETE requests without CSRF tokens //FIXME : it all done correctly when i implemented security
-                .authorizeHttpRequests(auth -> auth
-                        .anyRequest().permitAll() // Opens all endpoints without login
-                );
+        http.csrf(
+                        AbstractHttpConfigurer
+                                ::disable) // Allows POST/PUT/DELETE requests without CSRF tokens //FIXME : it all done
+                // correctly when i implemented security
+                .authorizeHttpRequests(
+                        auth -> auth.anyRequest().permitAll() // Opens all endpoints without login
+                        );
 
         return http.build();
     }

@@ -1,17 +1,14 @@
 package com.CampusConnect.backend.communication.entity;
+
 import com.CampusConnect.backend.communication.enums.CommentVisibility;
 import com.CampusConnect.backend.issue.entity.Issue;
 import com.CampusConnect.backend.user.entity.User;
 import jakarta.persistence.*;
-
-import lombok.Getter;
-import lombok.Setter;
-import lombok.NoArgsConstructor;
-
-import org.hibernate.annotations.CreationTimestamp;
-
 import java.time.Instant;
-
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
 @Entity
 @Table(name = "comments")

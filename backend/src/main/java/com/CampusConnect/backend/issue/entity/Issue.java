@@ -5,24 +5,22 @@ import com.CampusConnect.backend.issue.enums.IssuePriority;
 import com.CampusConnect.backend.issue.enums.IssueStatus;
 import com.CampusConnect.backend.user.entity.User;
 import jakarta.persistence.*;
+import java.time.Instant;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import java.time.Instant;
-
 @Entity
 @Table(
         name = "issues",
         indexes = {
-                @Index(name = "idx_issue_tracking_id", columnList = "tracking_id"),
-                @Index(name = "idx_issue_reporter", columnList = "reporter_id"),
-                @Index(name = "idx_issue_department", columnList = "department_id"),
-                @Index(name = "idx_issue_status", columnList = "status")
-        }
-)
+            @Index(name = "idx_issue_tracking_id", columnList = "tracking_id"),
+            @Index(name = "idx_issue_reporter", columnList = "reporter_id"),
+            @Index(name = "idx_issue_department", columnList = "department_id"),
+            @Index(name = "idx_issue_status", columnList = "status")
+        })
 @Getter
 @Setter
 @NoArgsConstructor

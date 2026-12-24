@@ -2,13 +2,12 @@ package com.CampusConnect.backend.user.entity;
 
 import com.CampusConnect.backend.user.enums.AccountStatus;
 import jakarta.persistence.*;
+import java.time.Instant;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-
-import java.time.Instant;
 
 @Entity
 @Table(name = "users")

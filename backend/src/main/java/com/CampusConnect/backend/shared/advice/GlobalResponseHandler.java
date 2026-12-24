@@ -1,5 +1,6 @@
 package com.CampusConnect.backend.shared.advice;
 
+import java.util.List;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.core.MethodParameter;
@@ -10,12 +11,11 @@ import org.springframework.http.server.ServerHttpResponse;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
-import java.util.List;
-
-@RestControllerAdvice
+@RestControllerAdvice(basePackages = "com.CampusConnect.backend")
 public class GlobalResponseHandler implements ResponseBodyAdvice<Object> {
     @Override
-    public boolean supports(@NonNull MethodParameter returnType, @NonNull Class<? extends HttpMessageConverter<?>> converterType) {
+    public boolean supports(
+            @NonNull MethodParameter returnType, @NonNull Class<? extends HttpMessageConverter<?>> converterType) {
         return true;
     }
 
@@ -26,9 +26,8 @@ public class GlobalResponseHandler implements ResponseBodyAdvice<Object> {
             @NonNull MediaType selectedContentType,
             @NonNull Class<? extends HttpMessageConverter<?>> selectedConverterType,
             @NonNull ServerHttpRequest request,
-            @NonNull ServerHttpResponse response)
-    {
-        List<String> allowedRouts = List.of("/v3/api-docs", "/actuator") ;
+            @NonNull ServerHttpResponse response) {
+        List<String> allowedRouts = List.of("/v3/api-docs", "/actuator");
 
         boolean isAllowed = allowedRouts.stream()
                 .anyMatch(route -> request.getURI().getPath().contains(route));

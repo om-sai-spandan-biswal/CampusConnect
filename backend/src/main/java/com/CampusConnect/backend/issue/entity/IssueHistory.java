@@ -3,14 +3,11 @@ package com.CampusConnect.backend.issue.entity;
 import com.CampusConnect.backend.issue.enums.IssueStatus;
 import com.CampusConnect.backend.user.entity.User;
 import jakarta.persistence.*;
-
-import lombok.Getter;
-import lombok.Setter;
-import lombok.NoArgsConstructor;
-
-import org.hibernate.annotations.CreationTimestamp;
-
 import java.time.Instant;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
 @Entity
 @Table(name = "issue_history")

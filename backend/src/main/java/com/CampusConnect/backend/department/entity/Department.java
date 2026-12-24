@@ -2,10 +2,9 @@ package com.CampusConnect.backend.department.entity;
 
 import com.CampusConnect.backend.user.entity.User;
 import jakarta.persistence.*;
-
 import lombok.Getter;
-import lombok.Setter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "departments")
